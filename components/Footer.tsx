@@ -11,8 +11,6 @@ export default function Footer() {
         </div>
         <div className="links">
           <a href="#book">الكتاب</a>
-          <a href="#training">التدريب</a>
-          <a href="#community">المجتمع</a>
           <a href="#contact">تواصل</a>
         </div>
         <div>© 2026 يمان العُرضي · جميع الحقوق محفوظة</div>

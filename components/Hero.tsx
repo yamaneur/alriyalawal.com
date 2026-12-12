@@ -4,17 +4,8 @@ export default function Hero() {
       <div className="hero-inner">
         <div className="hero-cover">
           <div className="stage">
-            <span className="tab">01 · أنت غالبًا مخطئ</span>
             <div className="book">
               <img src="/book-cover-v2.png" alt="غلاف كتاب الريال الأول" />
-            </div>
-            <div className="spec tl">
-              <span className="n">02</span>
-              <span>افهم عميلك</span>
-            </div>
-            <div className="spec br">
-              <span className="n">03</span>
-              <span>اطلب الريال الأول</span>
             </div>
           </div>
         </div>
@@ -46,9 +37,6 @@ export default function Hero() {
           <div className="hero-ctas">
             <a href="#book" className="btn btn-primary">
               احصل على الكتاب
-            </a>
-            <a href="#community" className="btn btn-ghost">
-              انضم للمجتمع
             </a>
           </div>
         </div>

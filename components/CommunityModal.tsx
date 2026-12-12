@@ -62,7 +62,7 @@ export default function CommunityModal() {
             <div className="modal-body">
               <h3 id="cm-title">حيّاك ربّي</h3>
               <p className="modal-sub">
-                سجّل اهتمامك بمجتمع «أكسيليريت» وسأتواصل معك عند الإطلاق.
+                سجّل اهتمامك بمجتمع «الريال الأول» وسأتواصل معك عند الإطلاق.
               </p>
 
               <form className="modal-form" onSubmit={handleSubmit}>

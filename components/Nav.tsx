@@ -22,8 +22,6 @@ export default function Nav() {
         <div className="nav-links">
           <a href="#book">الكتاب</a>
           <a href="#templates">النماذج</a>
-          <a href="#training">التدريب</a>
-          <a href="#community">المجتمع</a>
           <a href="#author">المؤلف</a>
           <a href="#contact">تواصل</a>
         </div>

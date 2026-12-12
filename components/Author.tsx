@@ -15,17 +15,16 @@ const logos = [
 
 export default function Author() {
   return (
-    <section className="section" id="author">
-      <div className="author">
-        <aside className="author-side">
-          <h2 className="name">يمـان العُرضي</h2>
-          <div className="author-portrait">
-            <div className="frame">
-              <img src="/yaman-portrait.png" alt="يمان العُرضي" />
-            </div>
-            <div className="name-tag">يمان العُرضي</div>
-          </div>
-        </aside>
+    <section className="section author-section" id="author" aria-labelledby="author-name">
+      <div className="feature-panel author">
+        <header className="author-heading">
+          <span className="feature-badge">المؤلف</span>
+          <h2 id="author-name">يمـان العُرضي</h2>
+        </header>
+
+        <div className="author-portrait">
+          <img src="/yaman-portrait.png" alt="يمان العُرضي" width={1254} height={1254} />
+        </div>
 
         <div className="author-body">
           <p>
@@ -35,13 +34,9 @@ export default function Author() {
           </p>
           <p>
             شارك يمان في تأسيس عدة مشاريع ناشئة، وروى تجاربه في منصات إعلامية
-            مثل قناة العربية وإذاعة ثمانية. وفي ظهوره مع «سوالف بزنس» على
-            مسرح «بيبان» في 2024، تحدّث عن أن أحد أهم أسباب فشل مشاريعه هو
-            التأخر في إيقاف الأفكار غير القابلة للحياة.
-          </p>
-          <p>
-            ذلك اللقاء كان الشرارة الأولى لهذا الكتاب الذي ينقل فيه تجارب
-            وطُرقًا عملية في التحقق المبكر للمشاريع الناشئة.
+            مثل قناة العربية وإذاعة ثمانية. وكان لقاؤه مع «سوالف بزنس» على
+            مسرح «بيبان» عام 2024 الشرارة الأولى لهذا الكتاب الذي ينقل فيه
+            تجارب وطُرقًا عملية في التحقق المبكر للمشاريع الناشئة.
           </p>
 
           <div className="author-stats">
