@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const TO = process.env.CONTACT_EMAIL ?? "yamanadnan.it@gmail.com";
+const TO = process.env.CONTACT_EMAIL?.trim();
 
 const STAGE_LABELS: Record<string, string> = {
   idea: "الفكرة",
@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
 
-  if (!process.env.RESEND_API_KEY) {
+  if (!TO || !process.env.RESEND_API_KEY) {
     return NextResponse.json({ ok: false }, { status: 503 });
   }
 

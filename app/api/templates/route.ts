@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const TO = process.env.CONTACT_EMAIL ?? "yamanadnan.it@gmail.com";
+const TO = process.env.CONTACT_EMAIL?.trim();
 
 export async function POST(req: NextRequest) {
   const { email } = await req.json();
@@ -11,7 +11,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
 
-  if (!process.env.RESEND_API_KEY || !TEMPLATES_URL) {
+  if (!TO || !process.env.RESEND_API_KEY || !TEMPLATES_URL) {
     return NextResponse.json({ ok: false }, { status: 503 });
   }
 
