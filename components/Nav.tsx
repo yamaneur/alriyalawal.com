@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import BookLink from "./BookLink";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -25,9 +26,7 @@ export default function Nav() {
           <a href="#author">المؤلف</a>
           <a href="#contact">تواصل</a>
         </div>
-        <a href="#book" className="nav-cta">
-          احصل على الكتاب
-        </a>
+        <BookLink className="nav-cta" />
       </div>
     </nav>
   );

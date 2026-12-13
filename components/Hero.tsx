@@ -1,3 +1,5 @@
+import BookLink from "./BookLink";
+
 export default function Hero() {
   return (
     <header className="hero" id="book">
@@ -35,9 +37,7 @@ export default function Hero() {
             </div>
           </div>
           <div className="hero-ctas">
-            <a href="#book" className="btn btn-primary">
-              احصل على الكتاب
-            </a>
+            <BookLink className="btn btn-primary" />
           </div>
         </div>
       </div>
