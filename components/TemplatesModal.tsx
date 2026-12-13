@@ -6,20 +6,28 @@ export default function TemplatesModal() {
   const [open, setOpen] = useState(false);
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [email, setEmail] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setFailed(false);
     try {
-      await fetch("/api/templates", {
+      const response = await fetch("/api/templates", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
+      if (!response.ok || !(await response.json()).ok) {
+        setFailed(true);
+        return;
+      }
+      setSuccess(true);
+    } catch {
+      setFailed(true);
     } finally {
       setLoading(false);
-      setSuccess(true);
     }
   };
 
@@ -27,6 +35,7 @@ export default function TemplatesModal() {
     setOpen(false);
     setTimeout(() => {
       setSuccess(false);
+      setFailed(false);
       setEmail("");
     }, 240);
   };
@@ -83,6 +92,11 @@ export default function TemplatesModal() {
                     onChange={(e) => setEmail(e.target.value)}
                   />
                 </div>
+                {failed && (
+                  <p role="alert" className="text-sm text-red-800">
+                    تعذّر إرسال النماذج. يرجى المحاولة لاحقًا.
+                  </p>
+                )}
                 <button
                   type="submit"
                   className="modal-submit"

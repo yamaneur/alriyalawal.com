@@ -8,6 +8,7 @@ export default function Contact() {
   const [form, setForm] = useState<FormState>({ name: "", email: "", phone: "", msg: "" });
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
@@ -16,15 +17,22 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setFailed(false);
     try {
-      await fetch("/api/contact", {
+      const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
+      if (!response.ok || !(await response.json()).ok) {
+        setFailed(true);
+        return;
+      }
+      setSent(true);
+    } catch {
+      setFailed(true);
     } finally {
       setLoading(false);
-      setSent(true);
     }
   };
 
@@ -60,6 +68,11 @@ export default function Contact() {
               <label htmlFor="msg">رسالتك</label>
               <textarea id="msg" name="msg" placeholder="نبذة عن الموضوع" required value={form.msg} onChange={handleChange} />
             </div>
+            {failed && (
+              <p role="alert" className="col-span-full text-sm text-yellow-300">
+                تعذّر إرسال رسالتك. يرجى المحاولة لاحقًا.
+              </p>
+            )}
             <div className="form-actions">
               <div className="small">عادةً أرد خلال 2-3 أيام عمل.</div>
               <button type="submit" className="btn-send" disabled={loading}>

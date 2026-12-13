@@ -6,6 +6,7 @@ export default function CommunityModal() {
   const [open, setOpen] = useState(false);
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [form, setForm] = useState({ name: "", project: "", stage: "", phone: "", email: "" });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
@@ -15,15 +16,22 @@ export default function CommunityModal() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setFailed(false);
     try {
-      await fetch("/api/community", {
+      const response = await fetch("/api/community", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
+      if (!response.ok || !(await response.json()).ok) {
+        setFailed(true);
+        return;
+      }
+      setSuccess(true);
+    } catch {
+      setFailed(true);
     } finally {
       setLoading(false);
-      setSuccess(true);
     }
   };
 
@@ -31,6 +39,7 @@ export default function CommunityModal() {
     setOpen(false);
     setTimeout(() => {
       setSuccess(false);
+      setFailed(false);
       setForm({ name: "", project: "", stage: "", phone: "", email: "" });
     }, 240);
   };
@@ -92,6 +101,11 @@ export default function CommunityModal() {
                   <label htmlFor="cm-email">الإيميل للتواصل</label>
                   <input id="cm-email" name="email" type="email" required placeholder="you@example.com" value={form.email} onChange={handleChange} />
                 </div>
+                {failed && (
+                  <p role="alert" className="text-sm text-red-800">
+                    تعذّر تسجيل اهتمامك. يرجى المحاولة لاحقًا.
+                  </p>
+                )}
                 <button type="submit" className="modal-submit" disabled={loading}>
                   {loading ? "جارٍ الإرسال..." : "سجّل اهتمامي"}
                 </button>
