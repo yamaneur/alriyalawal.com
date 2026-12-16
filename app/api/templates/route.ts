@@ -1,38 +1,45 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const TO = process.env.CONTACT_EMAIL?.trim();
-
 export async function POST(req: NextRequest) {
-  const { email } = await req.json();
-  const TEMPLATES_URL = process.env.TEMPLATES_DOWNLOAD_URL ?? "";
+  const body = await req.json().catch(() => null);
+  const email = typeof body?.email === "string" ? body.email.trim() : "";
 
-  if (typeof email !== "string" || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) {
+  if (!/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(email)) {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
 
-  if (!TO || !process.env.RESEND_API_KEY || !TEMPLATES_URL) {
+  const inbox = process.env.CONTACT_EMAIL?.trim();
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  const downloadUrl = URL.parse(process.env.TEMPLATES_DOWNLOAD_URL?.trim() ?? "");
+  if (!inbox || !apiKey || downloadUrl?.protocol !== "https:") {
+    console.error("Worksheet delivery configuration error", {
+      inboxConfigured: Boolean(inbox),
+      emailKeyConfigured: Boolean(apiKey),
+      validDownloadUrl: downloadUrl?.protocol === "https:",
+    });
     return NextResponse.json({ ok: false }, { status: 503 });
   }
 
-  const resend = new Resend(process.env.RESEND_API_KEY);
+  const resend = new Resend(apiKey);
 
-  const [, delivery] = await Promise.all([
-    resend.emails.send({
+  const { data, error } = await resend.batch.send([
+    {
       from: "الريال الأول <noreply@alrriyal.com>",
-      to: TO,
+      to: inbox,
       subject: `طلب نماذج جديد — ${email}`,
       text: `طلب نماذج من: ${email}`,
-    }),
-    resend.emails.send({
+    },
+    {
       from: "يمان العُرضي <noreply@alrriyal.com>",
       to: email,
       subject: "نماذج الريال الأول — 6 نماذج جاهزة للطباعة",
-      text: `السلام عليكم،\n\nإليك رابط تحميل النماذج:\n${TEMPLATES_URL}\n\nيمان العُرضي`,
-    }),
+      text: `السلام عليكم،\n\nإليك رابط تحميل النماذج:\n${downloadUrl}\n\nيمان العُرضي`,
+    },
   ]);
 
-  if (delivery.error) {
+  if (error || data?.data?.length !== 2) {
+    console.error("Worksheet delivery failed", error?.name ?? "incomplete_batch");
     return NextResponse.json({ ok: false }, { status: 502 });
   }
 
