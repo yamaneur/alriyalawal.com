@@ -1,48 +1,75 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function TemplatesModal() {
   const [open, setOpen] = useState(false);
-  const [success, setSuccess] = useState(false);
+  const [downloadUrl, setDownloadUrl] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [error, setError] = useState("");
   const [email, setEmail] = useState("");
+  const pending = useRef<AbortController | null>(null);
+  const downloadLink = useRef<HTMLAnchorElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (open) closeButton.current?.focus({ preventScroll: true });
+    return () => pending.current?.abort();
+  }, [open]);
+
+  useEffect(() => {
+    if (!downloadUrl) return;
+    downloadLink.current?.focus({ preventScroll: true });
+    return () => URL.revokeObjectURL(downloadUrl);
+  }, [downloadUrl]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (pending.current) return;
+    const controller = new AbortController();
+    pending.current = controller;
     setLoading(true);
-    setFailed(false);
+    setError("");
     try {
       const response = await fetch("/api/templates", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
+        signal: controller.signal,
       });
-      if (!response.ok || !(await response.json()).ok) {
-        setFailed(true);
+      if (response.status === 400) {
+        setError("تأكّد من صحة بريدك الإلكتروني.");
         return;
       }
-      setSuccess(true);
+      if (!response.ok) throw new Error("Download unavailable");
+      const pdf = await response.blob();
+      if (pdf.type !== "application/pdf" || !pdf.size) throw new Error("Invalid PDF");
+      if (!controller.signal.aborted) setDownloadUrl(URL.createObjectURL(pdf));
     } catch {
-      setFailed(true);
+      if (!controller.signal.aborted) setError("تعذّر تجهيز النماذج. حاول مرة أخرى.");
     } finally {
-      setLoading(false);
+      if (pending.current === controller) {
+        pending.current = null;
+        setLoading(false);
+      }
     }
   };
 
   const close = () => {
+    pending.current?.abort();
+    pending.current = null;
     setOpen(false);
-    setTimeout(() => {
-      setSuccess(false);
-      setFailed(false);
-      setEmail("");
-    }, 240);
+    setDownloadUrl(null);
+    setLoading(false);
+    setError("");
+    setEmail("");
+    trigger.current?.focus({ preventScroll: true });
   };
 
   return (
     <>
-      <button className="btn btn-primary" onClick={() => setOpen(true)}>
+      <button ref={trigger} className="btn btn-primary" onClick={() => setOpen(true)}>
         حمّل النماذج
       </button>
 
@@ -52,9 +79,11 @@ export default function TemplatesModal() {
         aria-modal="true"
         aria-labelledby="tm-title"
         onClick={(e) => e.target === e.currentTarget && close()}
+        onKeyDown={(e) => e.key === "Escape" && close()}
       >
         <div className="modal">
           <button
+            ref={closeButton}
             type="button"
             className="modal-close"
             aria-label="إغلاق"
@@ -63,11 +92,11 @@ export default function TemplatesModal() {
             ×
           </button>
 
-          {!success ? (
+          {!downloadUrl ? (
             <div className="modal-body">
               <h3 id="tm-title">6 نماذج تساعدك في الريال الأول</h3>
               <p className="modal-sub">
-                اترك بريدك وسأرسل لك حزمة النماذج الجاهزة للطباعة مباشرةً.
+                أدخل بريدك الإلكتروني ليظهر لك رابط تحميل النماذج مباشرةً.
               </p>
 
               <ul className="modal-list">
@@ -87,14 +116,20 @@ export default function TemplatesModal() {
                     name="email"
                     type="email"
                     required
+                    autoComplete="email"
+                    maxLength={254}
+                    readOnly={loading}
                     placeholder="you@example.com"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      setError("");
+                    }}
                   />
                 </div>
-                {failed && (
+                {error && (
                   <p role="alert" className="text-sm text-red-800">
-                    تعذّر إرسال النماذج. يرجى المحاولة لاحقًا.
+                    {error}
                   </p>
                 )}
                 <button
@@ -102,7 +137,7 @@ export default function TemplatesModal() {
                   className="modal-submit"
                   disabled={loading}
                 >
-                  {loading ? "جارٍ الإرسال..." : "احصل على النماذج"}
+                  {loading ? "جارٍ تجهيز النماذج..." : "احصل على النماذج"}
                 </button>
               </form>
             </div>
@@ -113,8 +148,19 @@ export default function TemplatesModal() {
                   <path d="M5 12l4 4 10-10" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
-              <h3>وصلتك النماذج</h3>
-              <p>شيّك على ايميلك</p>
+              <h3 id="tm-title">النماذج جاهزة</h3>
+              <p>النماذج الستة في ملف <bdi>PDF</bdi> واحد جاهز للطباعة.</p>
+              <a
+                ref={downloadLink}
+                className="btn btn-yellow worksheet-download"
+                href={downloadUrl}
+                download="alrriyal-worksheets.pdf"
+              >
+                <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+                </svg>
+                حمّل النماذج
+              </a>
             </div>
           )}
         </div>

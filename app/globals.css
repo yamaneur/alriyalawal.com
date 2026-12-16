@@ -725,6 +725,9 @@ a { color: inherit; text-decoration: none; }
 }
 .modal-success .check-circ svg { width: 32px; height: 32px; }
 .modal-success h3 { margin-bottom: 12px; font-size: 32px; }
+.templates-head-cta .modal h3 { line-height: 1.34; text-wrap: balance; }
+.templates-head-cta .modal-success p { text-wrap: balance; }
+.worksheet-download { width: 100%; justify-content: center; margin-top: 28px; }
 .modal-success p { font-family: var(--text); font-size: 18px; color: var(--ink-2); max-width: 380px; line-height: 1.5; margin: 0; }
 
 /* ========== RESPONSIVE ========== */
@@ -790,4 +793,6 @@ a { color: inherit; text-decoration: none; }
   .media-grid { grid-template-columns: repeat(2, 1fr); }
   .modal { padding: 36px 24px; }
   .modal h3 { font-size: 30px; }
+  .templates-head-cta .modal-body { padding-top: 20px; }
+  .templates-head-cta .modal-backdrop { padding-inline: 16px; }
 }
