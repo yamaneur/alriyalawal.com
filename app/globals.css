@@ -540,7 +540,6 @@ a { color: inherit; text-decoration: none; }
   position: relative;
   min-width: 0;
   aspect-ratio: 3 / 2;
-  background: #fff;
   border-inline-end: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -551,6 +550,8 @@ a { color: inherit; text-decoration: none; }
   width: min(80%, 180px);
   height: min(74%, 110px);
   object-fit: contain;
+  /* The source logos include opaque white margins. */
+  mix-blend-mode: multiply;
   filter: grayscale(1) contrast(1.4);
 }
 .media-grid .cell img.color-logo {
