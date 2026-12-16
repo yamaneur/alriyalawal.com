@@ -1,9 +1,13 @@
 export default function Band() {
   return (
     <section className="band">
+      <div className="warning-tape">
+        {Array.from({ length: 20 }, (_, index) => (
+          <span key={index} aria-hidden={index !== 0}>تحذير</span>
+        ))}
+      </div>
       <div className="band-inner">
         <div className="band-copy">
-          <span className="warn-badge">تحذيــر</span>
           <h2>
             لا أحـاول أساعـدك
             <br />
