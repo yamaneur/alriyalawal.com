@@ -5,43 +5,55 @@ const templates = [
     num: "01",
     img: "/templates/template-5.png",
     name: "نموذج بناء الفكرة",
-    question: "لماذا يختار العميل حلّك؟",
-    action: "حدّد ما يميّز عرضك عن حلّه الحالي.",
+    description: [
+      "نموذج يساعدك على تحديد ما ستبيعه،",
+      "ولمن ستبيعه، وكيف ستربح منه.",
+    ],
   },
   {
     num: "02",
     img: "/templates/template-6.png",
     name: "نموذج العميل المثالي",
-    question: "من تقابل أولًا؟",
-    action: "ميّز بين المستخدم وصاحب قرار الشراء.",
+    description: [
+      "يوضّح لك من يستخدم منتجك",
+      "ومن يقرّر شراءه لتوجّه عرضك إليه.",
+    ],
   },
   {
     num: "03",
     img: "/templates/template-3.png",
     name: "خطة المحادثات الاستكشافية",
-    question: "هل المشكلة ملحّة فعلًا؟",
-    action: "اسأل عميلك كيف تعامل معها آخر مرة.",
+    description: [
+      "خطّة تساعدك على اختيار من تقابل",
+      "وإعداد أسئلة تكشف احتياجات عملائك.",
+    ],
   },
   {
     num: "04",
     img: "/templates/template-4.png",
     name: "نموذج اختبار منتج",
-    question: "هل يتحوّل الاهتمام إلى شراء؟",
-    action: "جرّب البيع بأقل تكلفة قبل بناء المنتج.",
+    description: [
+      "يساعدك على تصميم تجربة بيع بسيطة",
+      "تقيس بها استعداد عملائك للدفع.",
+    ],
   },
   {
     num: "05",
     img: "/templates/template-2.png",
     name: "ترتيب أولويات الأفكار",
-    question: "بأيّ فكرة تبدأ؟",
-    action: "وازن بين الربح وسهولة الوصول للعميل.",
+    description: [
+      "يساعدك على اختيار الفكرة الأنسب للبدء",
+      "بحسب الربح وسهولة الوصول للعملاء.",
+    ],
   },
   {
     num: "06",
     img: "/templates/template-1.png",
     name: "اختصارات كتابة الملاحظات",
-    question: "أيّ عائق تعالج أولًا؟",
-    action: "دوّن ما يعطّل عملاءك ولاحظ ما يتكرّر.",
+    description: [
+      "رموز تختصر وقت التدوين وتساعدك",
+      "على رصد مشكلات العملاء المتكرّرة.",
+    ],
   },
 ];
 
@@ -70,9 +82,9 @@ export default function Templates() {
             </div>
             <div className="template-name">{t.name}</div>
             <p className="template-tag">
-              {t.question}
+              {t.description[0]}
               <br />
-              {t.action}
+              {t.description[1]}
             </p>
           </div>
         ))}
