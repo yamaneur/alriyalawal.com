@@ -159,7 +159,7 @@ a { color: inherit; text-decoration: none; }
 .hero h1 {
   font-family: var(--display);
   font-weight: 900;
-  font-size: clamp(56px, 6.4vw, 96px);
+  font-size: clamp(56px, 7vw - 14px, 76px);
   line-height: 1.34;
   letter-spacing: -.015em;
   margin: 0 0 28px;
@@ -775,7 +775,7 @@ a { color: inherit; text-decoration: none; }
   .nav-brand img { height: min(6.2vw, 26px); }
   .nav-cta { white-space: nowrap; padding-inline: 14px; }
   .hero-inner { grid-template-columns: minmax(0, 1fr); padding-inline: min(7vw, var(--gutter)); }
-  .hero h1 { font-size: min(14vw, 56px); }
+  .hero h1 { font-size: min(12vw, 56px); }
   .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .hero-stats .stat .num { width: min-content; font-size: min(8vw, 36px); }
   .hero-stats .stat .lbl { font-size: min(3.2vw, 13px); letter-spacing: 0; text-wrap: balance; }

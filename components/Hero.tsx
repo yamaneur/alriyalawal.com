@@ -14,9 +14,9 @@ export default function Hero() {
 
         <div className="hero-copy">
           <h1>
-            دليل الريادي
+            تجارب ريادية
             <br />
-            للتحقق <span className="accent">بكفاءة</span>
+            من <span className="accent">السوق المحلي</span>
           </h1>
           <p className="hero-sub">
             3 خطوات عملية لاختبار فكرتك قبل أن تستهلك وقتك ومالك وجهدك، من
