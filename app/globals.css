@@ -345,7 +345,13 @@ a { color: inherit; text-decoration: none; }
   display: inline-flex; align-items: center; justify-content: center;
 }
 .template-name { margin-top: 16px; font-family: var(--sans); font-size: 17px; font-weight: 600; color: var(--ink); }
-.template-tag { margin-top: 4px; font-family: var(--sans); font-size: 13px; font-weight: 500; letter-spacing: .04em; color: var(--muted); }
+.template-tag {
+  margin: 6px 0 0;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--muted);
+}
 
 /* ========== TRAINING ========== */
 .training-card {
