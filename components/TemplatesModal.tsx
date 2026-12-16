@@ -114,7 +114,7 @@ export default function TemplatesModal() {
                 </svg>
               </span>
               <h3>وصلتك النماذج</h3>
-              <p>تحقّق من بريدك الإلكتروني، أرسلت لك حزمة النماذج.</p>
+              <p>شيّك على ايميلك</p>
             </div>
           )}
         </div>
