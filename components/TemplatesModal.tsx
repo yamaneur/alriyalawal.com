@@ -119,7 +119,7 @@ export default function TemplatesModal() {
                     autoComplete="email"
                     maxLength={254}
                     readOnly={loading}
-                    placeholder="you@example.com"
+                    placeholder="hala@yaman.io"
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);

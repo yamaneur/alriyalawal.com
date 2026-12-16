@@ -58,7 +58,7 @@ export default function Contact() {
             </div>
             <div className="field">
               <label htmlFor="email">بريدك الإلكتروني</label>
-              <input id="email" name="email" type="email" placeholder="you@example.com" required value={form.email} onChange={handleChange} />
+              <input id="email" name="email" type="email" placeholder="hala@yaman.io" required value={form.email} onChange={handleChange} />
             </div>
             <div className="field full">
               <label htmlFor="phone">رقم جوالك</label>

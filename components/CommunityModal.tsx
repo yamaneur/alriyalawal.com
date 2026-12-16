@@ -99,7 +99,7 @@ export default function CommunityModal() {
                 </div>
                 <div className="field">
                   <label htmlFor="cm-email">الإيميل للتواصل</label>
-                  <input id="cm-email" name="email" type="email" required placeholder="you@example.com" value={form.email} onChange={handleChange} />
+                  <input id="cm-email" name="email" type="email" required placeholder="hala@yaman.io" value={form.email} onChange={handleChange} />
                 </div>
                 {failed && (
                   <p role="alert" className="text-sm text-red-800">
