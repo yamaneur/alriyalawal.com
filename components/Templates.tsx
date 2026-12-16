@@ -17,8 +17,7 @@ export default function Templates() {
           <div className="section-eyebrow">أدوات تطبيقية</div>
           <h2 className="section-title">النمـاذج</h2>
           <p className="lede">
-            6 نماذج عملية جاهزة للطباعة، ترافقك خطوة بخطوة من تكوين الفكرة
-            إلى اختبار الإيراد الأول — مستلهمة من الكتاب.
+            ست نماذج عملية ترافقك خطوة بخطوة من الفكرة إلى الريال الأول.
           </p>
         </div>
         <div className="templates-head-cta">
