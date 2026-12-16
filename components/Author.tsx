@@ -6,11 +6,11 @@ const logos = [
   { src: "/logos/05.png", alt: "صفر لواحد" },
   { src: "/logos/06.png", alt: "مختلف" },
   { src: "/logos/07.png", alt: "ثمانية" },
-  { src: "/logos/08.png", alt: "webook.com" },
-  { src: "/logos/09.png", alt: "Saudi Tourism Authority" },
-  { src: "/logos/10.png", alt: "السعودية" },
-  { src: "/logos/11.png", alt: "nusuk" },
-  { src: "/logos/12.png", alt: "Sports For All" },
+  { src: "/logos/08.png", alt: "webook.com", inColor: true },
+  { src: "/logos/09.png", alt: "Saudi Tourism Authority", inColor: true },
+  { src: "/logos/10.png", alt: "السعودية", inColor: true },
+  { src: "/logos/11.png", alt: "nusuk", inColor: true },
+  { src: "/logos/12.png", alt: "Sports For All", inColor: true },
 ];
 
 export default function Author() {
@@ -66,7 +66,11 @@ export default function Author() {
         <div className="media-grid">
           {logos.map((logo) => (
             <div key={logo.src} className="cell">
-              <img src={logo.src} alt={logo.alt} />
+              <img
+                src={logo.src}
+                alt={logo.alt}
+                className={logo.inColor ? "color-logo" : undefined}
+              />
             </div>
           ))}
         </div>
