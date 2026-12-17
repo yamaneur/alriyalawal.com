@@ -18,7 +18,6 @@ export default function Nav() {
       <div className="nav-inner">
         <div className="nav-brand">
           <img src="/logo-wordmark.svg" alt="الريال الأول" />
-          <span className="dot" />
         </div>
         <div className="nav-links">
           <a href="#book">الكتاب</a>
