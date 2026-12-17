@@ -6,11 +6,11 @@ const logos = [
   { src: "/logos/05.png", alt: "صفر لواحد" },
   { src: "/logos/06.png", alt: "مختلف" },
   { src: "/logos/07.png", alt: "ثمانية" },
-  { src: "/logos/08.png", alt: "webook.com", inColor: true },
-  { src: "/logos/09.png", alt: "Saudi Tourism Authority", inColor: true },
-  { src: "/logos/10.png", alt: "السعودية", inColor: true },
-  { src: "/logos/11.png", alt: "nusuk", inColor: true },
-  { src: "/logos/12.png", alt: "Sports For All", inColor: true },
+  { src: "/logos/08.png", alt: "webook.com", className: "color-logo" },
+  { src: "/logos/09.png", alt: "Saudi Tourism Authority", className: "color-logo" },
+  { src: "/logos/visit-saudi-ar.svg", alt: "روح السعودية", className: "transparent-logo" },
+  { src: "/logos/11.png", alt: "nusuk", className: "color-logo" },
+  { src: "/logos/12.png", alt: "Sports For All", className: "color-logo" },
 ];
 
 export default function Author() {
@@ -63,14 +63,21 @@ export default function Author() {
       </div>
 
       <div className="media-strip">
+        {/* Turn the white paper in the grayscale logos into transparent pixels. */}
+        <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
+          <defs>
+            <filter id="logo-ink" colorInterpolationFilters="sRGB">
+              <feColorMatrix values="0 0 0 0 0
+                                     0 0 0 0 0
+                                     0 0 0 0 0
+                                    -1 0 0 1 0" />
+            </filter>
+          </defs>
+        </svg>
         <div className="media-grid">
           {logos.map((logo) => (
             <div key={logo.src} className="cell">
-              <img
-                src={logo.src}
-                alt={logo.alt}
-                className={logo.inColor ? "color-logo" : undefined}
-              />
+              <img src={logo.src} alt={logo.alt} className={logo.className} />
             </div>
           ))}
         </div>
