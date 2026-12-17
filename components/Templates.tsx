@@ -9,7 +9,7 @@ export default function Templates() {
           <div className="section-eyebrow">أدوات تطبيقية</div>
           <h2 className="section-title">النمـاذج</h2>
           <p className="lede">
-            6 نماذج عملية ترافقك خطوة بخطوة من الفكرة إلى الريال الأول.
+            {templates.length} نماذج عملية ترافقك خطوة بخطوة من الفكرة إلى الريال الأول.
           </p>
         </div>
         <div className="templates-head-cta">
@@ -21,7 +21,6 @@ export default function Templates() {
         {templates.map((t) => (
           <div key={t.num} className="template-card">
             <div className="template-shot">
-              <span className="template-num">{t.num}</span>
               <img src={t.img} alt={t.name} />
             </div>
             <div className="template-name">{t.name}</div>

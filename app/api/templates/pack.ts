@@ -4,9 +4,13 @@ import { join } from "node:path";
 
 export const linkDays = 30;
 
-export function packKey() {
-  const key = Buffer.from(process.env.WORKSHEET_PACK_KEY?.trim() ?? "", "base64");
+function decodeKey(value: string | undefined) {
+  const key = Buffer.from(value?.trim() ?? "", "base64");
   return key.length === 32 ? key : null;
+}
+
+export function packKey() {
+  return decodeKey(process.env.WORKSHEET_ARCHIVE_KEY);
 }
 
 // A portable link contains only its expiry and a signature, never the address.
@@ -24,12 +28,18 @@ export function issueLink(key: Buffer) {
 export function validLink(key: Buffer, access: unknown): access is string {
   if (typeof access !== "string" || !/^\d{13}\.[\w-]{43}$/.test(access)) return false;
   const [expires, signature] = access.split(".");
-  return Number(expires) > Date.now() &&
-    timingSafeEqual(Buffer.from(signature), Buffer.from(sign(key, expires)));
+  if (Number(expires) <= Date.now()) return false;
+  const matches = (secret: Buffer) =>
+    timingSafeEqual(Buffer.from(signature), Buffer.from(sign(secret, expires)));
+  if (matches(key)) return true;
+
+  // Previously issued links keep their original expiry, but serve only the current archive.
+  const previousKey = decodeKey(process.env.WORKSHEET_PACK_KEY);
+  return previousKey !== null && matches(previousKey);
 }
 
 export async function readPack(key: Buffer) {
-  // One encrypted ZIP keeps the six printable files out of the public assets.
+  // One encrypted ZIP keeps the printable files out of the public assets.
   // Layout is 12 bytes of nonce, 16 bytes of authentication tag, then ciphertext.
   const file = await readFile(join(process.cwd(), "app/api/templates/worksheets.enc"));
   const decipher = createDecipheriv("aes-256-gcm", key, file.subarray(0, 12));

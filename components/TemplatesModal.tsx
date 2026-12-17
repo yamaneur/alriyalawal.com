@@ -96,14 +96,14 @@ export default function TemplatesModal() {
 
           {!downloadUrl ? (
             <div className="modal-body">
-              <h3 id="tm-title">6 نماذج تساعدك في الريال الأول</h3>
+              <h3 id="tm-title">{templates.length} نماذج تساعدك في الريال الأول</h3>
               <p className="modal-sub">
                 أدخل بريدك الإلكتروني ليظهر لك رابط تحميل النماذج، كل نموذج في ملف مستقل.
               </p>
 
               <ul className="modal-list">
                 {templates.map(({ num, name }) => (
-                  <li key={num}><span className="dot">{Number(num)}</span><span>{name}</span></li>
+                  <li key={num}>{name}</li>
                 ))}
               </ul>
 
@@ -148,7 +148,7 @@ export default function TemplatesModal() {
                 </svg>
               </span>
               <h3 id="tm-title">النماذج جاهزة</h3>
-              <p>حمّل كل نموذج على حدة أو النماذج الستة معًا. الرابط صالح لمدة 30 يومًا.</p>
+              <p>حمّل كل نموذج على حدة أو النماذج الأربعة معًا. الرابط صالح لمدة 30 يومًا.</p>
               <a
                 ref={downloadLink}
                 className="btn btn-yellow worksheet-download"

@@ -8,7 +8,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "نماذج الريال الأول",
-  description: "6 نماذج عملية جاهزة للطباعة من كتاب الريال الأول.",
+  description: `${templates.length} نماذج عملية جاهزة للطباعة من كتاب الريال الأول.`,
   robots: { index: false, follow: false },
   referrer: "no-referrer",
 };
@@ -43,9 +43,9 @@ export default async function WorksheetsPage({ searchParams }: PageProps<"/works
         <div>
           <h1>نماذج <span>الريال الأول</span></h1>
           <p>
-            {authorized ? "حمّل نموذجًا واحدًا أو النماذج الستة معًا."
+            {authorized ? "حمّل نموذجًا واحدًا أو النماذج الأربعة معًا."
               : access ? "هذا الرابط غير صالح. أدخل بريدك للحصول على رابط جديد."
-              : "أدخل بريدك الإلكتروني للحصول على النماذج الستة الجاهزة للطباعة."}
+              : "أدخل بريدك الإلكتروني للحصول على النماذج الأربعة الجاهزة للطباعة."}
           </p>
         </div>
         {authorized ? (

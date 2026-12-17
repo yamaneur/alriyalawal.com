@@ -1,6 +1,7 @@
 export const templates = [
   {
     num: "01",
+    slug: "idea",
     img: "/templates/template-5.png",
     name: "نموذج بناء الفكرة",
     description: [
@@ -10,6 +11,7 @@ export const templates = [
   },
   {
     num: "02",
+    slug: "ideal-customer",
     img: "/templates/template-6.png",
     name: "نموذج العميل المثالي",
     description: [
@@ -19,6 +21,7 @@ export const templates = [
   },
   {
     num: "03",
+    slug: "discovery-conversations",
     img: "/templates/template-3.png",
     name: "خطة المحادثات الاستكشافية",
     description: [
@@ -28,29 +31,12 @@ export const templates = [
   },
   {
     num: "04",
+    slug: "product-test",
     img: "/templates/template-4.png",
     name: "نموذج اختبار منتج",
     description: [
       "يساعدك على تصميم تجربة بيع بسيطة",
       "تقيس بها استعداد عملائك للدفع.",
-    ],
-  },
-  {
-    num: "05",
-    img: "/templates/template-2.png",
-    name: "ترتيب أولويات الأفكار",
-    description: [
-      "يساعدك على اختيار الفكرة الأنسب للبدء",
-      "بحسب الربح وسهولة الوصول للعملاء.",
-    ],
-  },
-  {
-    num: "06",
-    img: "/templates/template-1.png",
-    name: "اختصارات كتابة الملاحظات",
-    description: [
-      "رموز تختصر وقت التدوين وتساعدك",
-      "على رصد مشكلات العملاء المتكرّرة.",
     ],
   },
 ];

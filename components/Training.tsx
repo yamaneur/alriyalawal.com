@@ -1,3 +1,5 @@
+import { templates } from "./worksheetList";
+
 export default function Training() {
   return (
     <section className="section" id="training">
@@ -30,7 +32,7 @@ export default function Training() {
                   </svg>
                 </span>
                 <span>
-                  <b>6 نماذج تطبيقية</b> عملية من تكوين الفكرة إلى الإيرادات
+                  <b>{templates.length} نماذج تطبيقية</b> عملية من تكوين الفكرة إلى الإيرادات
                 </span>
               </li>
               <li>

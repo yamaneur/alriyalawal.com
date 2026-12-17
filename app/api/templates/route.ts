@@ -83,12 +83,12 @@ export async function GET(req: NextRequest) {
       return new Response(archive, { headers });
     }
 
-    const name = `${template.num} - ${template.name}.pdf`;
+    const name = `${template.name}.pdf`;
     const files = unzipSync(archive, { filter: (entry) => entry.name === name });
     if (!files[name]) throw new Error("Missing worksheet");
     headers.set("Content-Type", "application/pdf");
     headers.set("Content-Disposition",
-      `attachment; filename="alrriyal-${template.num}.pdf"; filename*=UTF-8''${encodeURIComponent(name)}`);
+      `attachment; filename="alrriyal-${template.slug}.pdf"; filename*=UTF-8''${encodeURIComponent(name)}`);
     return new Response(new Uint8Array(files[name]), { headers });
   } catch {
     console.error("Worksheet download unavailable");
