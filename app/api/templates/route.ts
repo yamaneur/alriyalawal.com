@@ -1,23 +1,9 @@
-import { createDecipheriv, createHash } from "node:crypto";
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
+import { createHash } from "node:crypto";
+import { unzipSync } from "fflate";
 import { after, NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
-
-async function readWorksheets(key: string) {
-  // Keep the printable PDF out of the public repository and static assets.
-  // The encrypted file contains a 12-byte nonce, a 16-byte tag, then the ciphertext.
-  const file = await readFile(
-    join(process.cwd(), "app/api/templates/worksheets.enc"),
-  );
-  const decipher = createDecipheriv(
-    "aes-256-gcm",
-    Buffer.from(key, "base64"),
-    file.subarray(0, 12),
-  );
-  decipher.setAuthTag(file.subarray(12, 28));
-  return Buffer.concat([decipher.update(file.subarray(28)), decipher.final()]);
-}
+import { templates } from "@/components/worksheetList";
+import { issueLink, packKey, readPack, validLink } from "./pack";
 
 async function notifyInbox(email: string) {
   const inbox = process.env.CONTACT_EMAIL?.trim();
@@ -56,26 +42,59 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: false }, { status: 400 });
   }
 
-  const worksheetKey = process.env.WORKSHEETS_KEY?.trim();
-  if (!worksheetKey) {
-    console.error("Worksheet download is not configured");
+  const key = packKey();
+  if (!key || !(await readPack(key).catch(() => null))) {
+    console.error("Worksheet archive unavailable");
     return NextResponse.json({ ok: false }, { status: 503 });
   }
 
-  const pdf = await readWorksheets(worksheetKey).catch(() => null);
-  if (!pdf) {
-    console.error("Unable to open worksheet PDF");
-    return NextResponse.json({ ok: false }, { status: 503 });
-  }
-
-  // The download should never have to wait for the internal notification.
+  // Notify only once per form submission, never on individual file downloads.
   after(() => notifyInbox(email));
-  return new Response(pdf, {
-    headers: {
-      "Content-Type": "application/pdf",
-      "Content-Disposition": 'attachment; filename="alrriyal-worksheets.pdf"',
+  return NextResponse.json({ url: issueLink(key) }, {
+    headers: { "Cache-Control": "private, no-store" },
+  });
+}
+
+export async function GET(req: NextRequest) {
+  const params = req.nextUrl.searchParams;
+  const key = packKey();
+  if (!key) return new Response(null, { status: 503 });
+  if (!validLink(key, params.get("access"))) {
+    return NextResponse.redirect(new URL("/worksheets", req.url), {
+      headers: { "Cache-Control": "no-store" },
+    });
+  }
+
+  const file = params.get("file");
+  const template = templates.find((entry) => entry.num === file);
+  if (!template && file !== "all") return new Response(null, { status: 404 });
+
+  try {
+    const archive = await readPack(key);
+    const headers = new Headers({
       "Cache-Control": "private, no-store",
       "X-Content-Type-Options": "nosniff",
-    },
-  });
+      "X-Robots-Tag": "noindex",
+    });
+
+    if (!template) {
+      headers.set("Content-Type", "application/zip");
+      headers.set("Content-Disposition", 'attachment; filename="alrriyal-worksheets.zip"');
+      return new Response(archive, { headers });
+    }
+
+    const name = `${template.num} - ${template.name}.pdf`;
+    const files = unzipSync(archive, { filter: (entry) => entry.name === name });
+    if (!files[name]) throw new Error("Missing worksheet");
+    headers.set("Content-Type", "application/pdf");
+    headers.set("Content-Disposition",
+      `attachment; filename="alrriyal-${template.num}.pdf"; filename*=UTF-8''${encodeURIComponent(name)}`);
+    return new Response(new Uint8Array(files[name]), { headers });
+  } catch {
+    console.error("Worksheet download unavailable");
+    return new Response("تعذّر تحميل النماذج. حاول مرة أخرى.", {
+      status: 503,
+      headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
+    });
+  }
 }

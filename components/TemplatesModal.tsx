@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { templates } from "./worksheetList";
 
 export default function TemplatesModal() {
   const [open, setOpen] = useState(false);
@@ -21,7 +22,6 @@ export default function TemplatesModal() {
   useEffect(() => {
     if (!downloadUrl) return;
     downloadLink.current?.focus({ preventScroll: true });
-    return () => URL.revokeObjectURL(downloadUrl);
   }, [downloadUrl]);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -43,9 +43,11 @@ export default function TemplatesModal() {
         return;
       }
       if (!response.ok) throw new Error("Download unavailable");
-      const pdf = await response.blob();
-      if (pdf.type !== "application/pdf" || !pdf.size) throw new Error("Invalid PDF");
-      if (!controller.signal.aborted) setDownloadUrl(URL.createObjectURL(pdf));
+      const { url } = await response.json();
+      if (typeof url !== "string" || !url.startsWith("/worksheets?access=")) {
+        throw new Error("Missing worksheets link");
+      }
+      if (!controller.signal.aborted) setDownloadUrl(url);
     } catch {
       if (!controller.signal.aborted) setError("تعذّر تجهيز النماذج. حاول مرة أخرى.");
     } finally {
@@ -96,16 +98,13 @@ export default function TemplatesModal() {
             <div className="modal-body">
               <h3 id="tm-title">6 نماذج تساعدك في الريال الأول</h3>
               <p className="modal-sub">
-                أدخل بريدك الإلكتروني ليظهر لك رابط تحميل النماذج مباشرةً.
+                أدخل بريدك الإلكتروني ليظهر لك رابط تحميل النماذج، كل نموذج في ملف مستقل.
               </p>
 
               <ul className="modal-list">
-                <li><span className="dot">1</span><span>نموذج بناء الفكرة</span></li>
-                <li><span className="dot">2</span><span>نموذج العميل المثالي</span></li>
-                <li><span className="dot">3</span><span>خطة المحادثات الاستكشافية</span></li>
-                <li><span className="dot">4</span><span>نموذج اختبار منتج</span></li>
-                <li><span className="dot">5</span><span>نموذج ترتيب أولويات الأفكار</span></li>
-                <li><span className="dot">6</span><span>اختصارات كتابة الملاحظات</span></li>
+                {templates.map(({ num, name }) => (
+                  <li key={num}><span className="dot">{Number(num)}</span><span>{name}</span></li>
+                ))}
               </ul>
 
               <form className="modal-form" onSubmit={handleSubmit}>
@@ -149,17 +148,16 @@ export default function TemplatesModal() {
                 </svg>
               </span>
               <h3 id="tm-title">النماذج جاهزة</h3>
-              <p>النماذج الستة في ملف <bdi>PDF</bdi> واحد جاهز للطباعة.</p>
+              <p>حمّل كل نموذج على حدة أو النماذج الستة معًا. الرابط صالح لمدة 30 يومًا.</p>
               <a
                 ref={downloadLink}
                 className="btn btn-yellow worksheet-download"
                 href={downloadUrl}
-                download="alrriyal-worksheets.pdf"
               >
+                افتح صفحة النماذج
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+                  <path d="M20 12H4m7-7-7 7 7 7" />
                 </svg>
-                حمّل النماذج
               </a>
             </div>
           )}
