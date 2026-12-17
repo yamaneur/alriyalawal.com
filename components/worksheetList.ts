@@ -21,11 +21,11 @@ export const templates = [
   },
   {
     num: "03",
-    slug: "discovery-conversations",
-    img: "/templates/discovery-conversations.webp",
-    name: "خطة المحادثات الاستكشافية",
+    slug: "customer-discovery",
+    img: "/templates/customer-discovery.webp",
+    name: "نموذج استكشاف العملاء",
     description: [
-      "خطّة تساعدك على اختيار من تقابل",
+      "يساعدك على اختيار من تقابل",
       "وإعداد أسئلة تكشف احتياجات عملائك.",
     ],
   },

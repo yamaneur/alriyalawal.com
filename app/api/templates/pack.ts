@@ -10,7 +10,7 @@ function decodeKey(value: string | undefined) {
 }
 
 export function packKey() {
-  return decodeKey(process.env.WORKSHEET_ARCHIVE_KEY);
+  return decodeKey(process.env.WORKSHEET_BUNDLE_KEY);
 }
 
 // A portable link contains only its expiry and a signature, never the address.
@@ -34,8 +34,10 @@ export function validLink(key: Buffer, access: unknown): access is string {
   if (matches(key)) return true;
 
   // Previously issued links keep their original expiry, but serve only the current archive.
-  const previousKey = decodeKey(process.env.WORKSHEET_PACK_KEY);
-  return previousKey !== null && matches(previousKey);
+  return [process.env.WORKSHEET_ARCHIVE_KEY, process.env.WORKSHEET_PACK_KEY].some((value) => {
+    const previousKey = decodeKey(value);
+    return previousKey !== null && matches(previousKey);
+  });
 }
 
 export async function readPack(key: Buffer) {
