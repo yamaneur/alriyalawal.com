@@ -2,7 +2,7 @@ export const templates = [
   {
     num: "01",
     slug: "idea",
-    img: "/templates/template-5.png",
+    img: "/templates/idea.webp",
     name: "نموذج بناء الفكرة",
     description: [
       "نموذج يساعدك على تحديد ما ستبيعه،",
@@ -12,7 +12,7 @@ export const templates = [
   {
     num: "02",
     slug: "ideal-customer",
-    img: "/templates/template-6.png",
+    img: "/templates/ideal-customer.webp",
     name: "نموذج العميل المثالي",
     description: [
       "يوضّح لك من يستخدم منتجك",
@@ -22,7 +22,7 @@ export const templates = [
   {
     num: "03",
     slug: "discovery-conversations",
-    img: "/templates/template-3.png",
+    img: "/templates/discovery-conversations.webp",
     name: "خطة المحادثات الاستكشافية",
     description: [
       "خطّة تساعدك على اختيار من تقابل",
@@ -32,7 +32,7 @@ export const templates = [
   {
     num: "04",
     slug: "product-test",
-    img: "/templates/template-4.png",
+    img: "/templates/product-test.webp",
     name: "نموذج اختبار منتج",
     description: [
       "يساعدك على تصميم تجربة بيع بسيطة",
