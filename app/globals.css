@@ -334,7 +334,7 @@ a { color: inherit; text-decoration: none; }
   margin: 0 auto;
   padding: 0 var(--gutter);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 28px 24px;
 }
 .template-card { display: flex; flex-direction: column; }
@@ -745,9 +745,6 @@ a { color: inherit; text-decoration: none; }
 .modal-success p { font-family: var(--text); font-size: 18px; color: var(--ink-2); max-width: 380px; line-height: 1.5; margin: 0; }
 
 /* ========== RESPONSIVE ========== */
-@media (max-width: 1199px) {
-  .templates-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
 @media (max-width: 980px) {
   :root { --gutter: 32px; }
   .hero { padding-top: 48px; scroll-margin-top: 32px; }
