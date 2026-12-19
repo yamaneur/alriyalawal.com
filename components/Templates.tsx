@@ -20,7 +20,7 @@ export default function Templates() {
       <div className="templates-grid">
         {templates.map((t) => (
           <div key={t.num} className="template-card">
-            <div className="template-shot">
+            <div className="template-shot" data-orientation={t.orientation}>
               <img src={t.img} alt={t.name} />
             </div>
             <div className="template-name">{t.name}</div>

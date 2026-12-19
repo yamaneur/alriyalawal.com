@@ -9,7 +9,8 @@ const socialLinks = [
     ),
   },
   {
-    label: "تويتر",
+    label: "X",
+    iconOnly: true,
     href: "https://x.com/yamaneur",
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -35,7 +36,7 @@ export default function Contact() {
       <div className="container contact-inner">
         <h2 id="contact-title">يسعدني تواصلك.</h2>
         <div className="contact-links">
-          {socialLinks.map(({ href, label, icon }) => (
+          {socialLinks.map(({ href, label, icon, iconOnly }) => (
             <a
               key={href}
               className="btn"
@@ -44,7 +45,7 @@ export default function Contact() {
               rel="noopener noreferrer"
             >
               {icon}
-              <bdi>{label}</bdi>
+              <bdi className={iconOnly ? "sr-only" : undefined}>{label}</bdi>
             </a>
           ))}
         </div>

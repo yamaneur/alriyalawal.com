@@ -15,6 +15,7 @@
 /* ========== DESIGN TOKENS ========== */
 :root {
   --bg: #FBFAF7;
+  --worksheet-bg: #F6EFC2;
   --ink: #0E0E0E;
   --ink-2: #2A2A2A;
   --muted: #6B6B6B;
@@ -313,7 +314,7 @@ a { color: inherit; text-decoration: none; }
 
 /* ========== BOOK OUTCOMES ========== */
 .outcomes {
-  background: #FBF9E6;
+  background: #F5F4EA;
   padding-block: clamp(56px, 6.25vw, 88px);
   scroll-margin-top: 88px;
 }
@@ -384,13 +385,29 @@ a { color: inherit; text-decoration: none; }
 }
 .template-card { display: flex; flex-direction: column; }
 .template-shot {
-  background: #EFEDE8;
-  border: 1px solid var(--line);
+  position: relative;
+  isolation: isolate;
+  background: var(--worksheet-bg);
+  border: 1px solid #EBE4BE;
   border-radius: var(--r-md);
   overflow: hidden;
   aspect-ratio: 1184 / 864;
 }
-.template-shot img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+.template-shot img { width: 100%; height: 100%; }
+/* Tint the studio backdrop, leaving the printed sheet inside its four corners untouched. */
+.template-shot::after {
+  --paper: 21.87% 11.95%, 73.69% 17.29%, 80.95% 77.38%, 29.58% 89.42%, 21.87% 11.95%;
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(170deg, #E0CD48 42%, #B4AD68 90%);
+  mix-blend-mode: overlay;
+  clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--paper));
+}
+.template-shot[data-orientation="portrait"]::after {
+  --paper: 28.46% 10.19%, 63.95% 13.53%, 74.24% 83.36%, 34.81% 90.46%, 28.46% 10.19%;
+}
 .template-name { margin-top: 16px; font-family: var(--sans); font-size: 17px; font-weight: 600; color: var(--ink); }
 .template-tag {
   margin: 6px 0 0;

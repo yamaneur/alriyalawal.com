@@ -2,6 +2,7 @@ export const templates = [
   {
     num: "01",
     slug: "idea",
+    orientation: "landscape",
     img: "/templates/idea.webp",
     name: "نموذج بناء الفكرة",
     description: [
@@ -12,6 +13,7 @@ export const templates = [
   {
     num: "02",
     slug: "ideal-customer",
+    orientation: "portrait",
     img: "/templates/ideal-customer.webp",
     name: "نموذج العميل المثالي",
     description: [
@@ -22,6 +24,7 @@ export const templates = [
   {
     num: "03",
     slug: "customer-discovery",
+    orientation: "landscape",
     img: "/templates/customer-discovery.webp",
     name: "نموذج استكشاف العملاء",
     description: [
@@ -32,6 +35,7 @@ export const templates = [
   {
     num: "04",
     slug: "product-test",
+    orientation: "landscape",
     img: "/templates/product-test.webp",
     name: "نموذج اختبار منتج",
     description: [

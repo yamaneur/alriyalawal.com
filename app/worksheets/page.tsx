@@ -60,12 +60,12 @@ export default async function WorksheetsPage({ searchParams }: PageProps<"/works
 
       {authorized && (
         <ul className={styles.grid}>
-          {templates.map(({ num, name }) => (
+          {templates.map(({ num, name, orientation }) => (
             <li key={num}>
               <a href={download(num)} className={styles.file} aria-label={`تحميل ${name} بصيغة PDF`}>
                 <span className={styles.preview}>
                   <Image src={`/worksheets/preview-${num}.png`} alt="" unoptimized
-                    width={num === "02" ? 354 : 500} height={num === "02" ? 500 : 354} />
+                    width={orientation === "portrait" ? 354 : 500} height={orientation === "portrait" ? 500 : 354} />
                 </span>
                 <span className={styles.label}>
                   <strong>{name}</strong>
