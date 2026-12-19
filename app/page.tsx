@@ -1,6 +1,7 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Band from "@/components/Band";
+import BookOutcomes from "@/components/BookOutcomes";
 import Templates from "@/components/Templates";
 import Author from "@/components/Author";
 import Contact from "@/components/Contact";
@@ -12,6 +13,7 @@ export default function Page() {
       <Nav />
       <Hero />
       <Band />
+      <BookOutcomes />
       <Templates />
       <Author />
       <Contact />
