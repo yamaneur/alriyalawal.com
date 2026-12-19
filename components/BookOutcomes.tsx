@@ -47,36 +47,38 @@ const outcomes = [
 
 export default function BookOutcomes() {
   return (
-    <section className="container outcomes" id="outcomes" aria-labelledby="outcomes-title">
-      <header>
-        <h2 className="section-title" id="outcomes-title">
-          ماذا ستتعلم من <span>«الريال الأول»؟</span>
-        </h2>
-        <p>
-          من واقع <strong>تجارب ريادية في السوق السعودي</strong>، يشاركك يمان
-          ما تعلّمه من تأسيس المشاريع واختبار الأفكار، وما يمكنك تطبيقه على مشروعك.
-        </p>
-      </header>
+    <section className="outcomes" id="outcomes" aria-labelledby="outcomes-title">
+      <div className="container outcomes-inner">
+        <header>
+          <h2 className="section-title" id="outcomes-title">
+            ماذا ستتعلم من <span>«الريال الأول»؟</span>
+          </h2>
+          <p>
+            من واقع <strong>تجارب ريادية في السوق السعودي</strong>، يشاركك يمان
+            ما تعلّمه من تأسيس المشاريع واختبار الأفكار، وما يمكنك تطبيقه على مشروعك.
+          </p>
+        </header>
 
-      <ul>
-        {outcomes.map(({ title, description, icon }) => (
-          <li key={title}>
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 64 64"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              {icon}
-            </svg>
-            <h3>{title}</h3>
-            <p>{description}</p>
-          </li>
-        ))}
-      </ul>
+        <ul>
+          {outcomes.map(({ title, description, icon }) => (
+            <li key={title}>
+              <svg
+                aria-hidden="true"
+                viewBox="0 0 64 64"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                {icon}
+              </svg>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

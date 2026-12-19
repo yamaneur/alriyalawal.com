@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import BookLink from "./BookLink";
+import SectionLinks from "./SectionLinks";
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
@@ -20,10 +21,7 @@ export default function Nav() {
           <img src="/logo-wordmark.svg" alt="الريال الأول" />
         </div>
         <div className="nav-links">
-          <a href="#book">الكتاب</a>
-          <a href="#templates">النماذج</a>
-          <a href="#author">المؤلف</a>
-          <a href="#contact">تواصل</a>
+          <SectionLinks />
         </div>
         <BookLink className="nav-cta" />
       </div>

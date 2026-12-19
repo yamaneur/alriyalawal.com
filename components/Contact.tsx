@@ -1,91 +1,53 @@
-"use client";
-
-import { useState } from "react";
-
-type FormState = { name: string; email: string; phone: string; msg: string };
+const socialLinks = [
+  {
+    label: "لينكدإن",
+    href: "https://www.linkedin.com/in/yamaneur/",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+      </svg>
+    ),
+  },
+  {
+    label: "تويتر",
+    href: "https://x.com/yamaneur",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+      </svg>
+    ),
+  },
+  {
+    label: "yaman.io",
+    href: "https://yaman.io",
+    icon: (
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+      </svg>
+    ),
+  },
+];
 
 export default function Contact() {
-  const [form, setForm] = useState<FormState>({ name: "", email: "", phone: "", msg: "" });
-  const [sent, setSent] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const [failed, setFailed] = useState(false);
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
-    setFailed(false);
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-      if (!response.ok || !(await response.json()).ok) {
-        setFailed(true);
-        return;
-      }
-      setSent(true);
-    } catch {
-      setFailed(true);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
-    <section className="contact" id="contact">
-      <div className="contact-inner">
-        <div className="contact-eyebrow">تواصل</div>
-        <h2>يسعدني تواصلك.</h2>
-        <p className="lede">للتدريب، الاستشارات، أو أي سؤال آخر.</p>
-
-        {sent ? (
-          <div style={{ textAlign: "center", padding: "48px 0" }}>
-            <div style={{ fontSize: "48px", marginBottom: "16px" }}>✓</div>
-            <p style={{ fontFamily: "var(--text)", fontSize: "20px", color: "rgba(255,255,255,0.8)" }}>
-              شكرًا! سأتواصل معك قريبًا.
-            </p>
-          </div>
-        ) : (
-          <form className="form" onSubmit={handleSubmit}>
-            <div className="field">
-              <label htmlFor="name">اسمك الكريم</label>
-              <input id="name" name="name" type="text" placeholder="الاسم الكامل" required value={form.name} onChange={handleChange} />
-            </div>
-            <div className="field">
-              <label htmlFor="email">بريدك الإلكتروني</label>
-              <input id="email" name="email" type="email" placeholder="hala@yaman.io" required value={form.email} onChange={handleChange} />
-            </div>
-            <div className="field full">
-              <label htmlFor="phone">رقم جوالك</label>
-              <input id="phone" name="phone" type="tel" placeholder="+966 5x xxx xxxx" required value={form.phone} onChange={handleChange} />
-            </div>
-            <div className="field full">
-              <label htmlFor="msg">رسالتك</label>
-              <textarea id="msg" name="msg" placeholder="نبذة عن الموضوع" required value={form.msg} onChange={handleChange} />
-            </div>
-            {failed && (
-              <p role="alert" className="col-span-full text-sm text-yellow-300">
-                تعذّر إرسال رسالتك. يرجى المحاولة لاحقًا.
-              </p>
-            )}
-            <div className="form-actions">
-              <div className="small">عادةً أرد خلال 2-3 أيام عمل.</div>
-              <button type="submit" className="btn-send" disabled={loading}>
-                {loading ? "جارٍ الإرسال..." : "أرسل رسالة"}
-                {!loading && (
-                  <svg viewBox="0 0 24 24" fill="none">
-                    <path d="M19 12H5M12 19l-7-7 7-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
-                )}
-              </button>
-            </div>
-          </form>
-        )}
+    <section className="contact" id="contact" aria-labelledby="contact-title">
+      <div className="container contact-inner">
+        <h2 id="contact-title">يسعدني تواصلك.</h2>
+        <div className="contact-links">
+          {socialLinks.map(({ href, label, icon }) => (
+            <a
+              key={href}
+              className="btn"
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {icon}
+              <bdi>{label}</bdi>
+            </a>
+          ))}
+        </div>
       </div>
     </section>
   );
